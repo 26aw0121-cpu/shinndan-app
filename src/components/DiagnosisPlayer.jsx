@@ -1,14 +1,14 @@
-// ① ここに、useState の import を書く
+import { useState } from "react";
 import diagnosis from "../data/diagnosis.json";
 import { judge } from "../lib/score";
 import ResultView from "./ResultView";
 import DebugPanel from "./DebugPanel";
 
 function DiagnosisPlayer() {
-  // ① 質問番号を useState で覚える
-  const currentQuestion = 0;
-  // ④ 回答記録を useState で覚える
-  const answers = {};
+  // 質問番号を useState で覚える
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  // 回答記録を useState で覚える
+  const [answers, setAnswers] = useState({});
 
   const question = diagnosis.questions[currentQuestion];
   const isFinished = question === undefined;
@@ -16,7 +16,7 @@ function DiagnosisPlayer() {
   // 次の質問へ進む（最後の質問では止まる）
   function handleNext() {
     if (currentQuestion < diagnosis.questions.length - 1) {
-      // ② ここで、質問番号を更新する
+      setCurrentQuestion(currentQuestion + 1);
     }
   }
 
@@ -65,18 +65,14 @@ function DiagnosisPlayer() {
           <button
             key={choice.id}
             className={choice.id === selectedId ? "choice selected" : "choice"}
-            /* ⑤ onClick を書く */
+            onClick={() => handleChoose(choice)}
           >
             {choice.text}
           </button>
         ))}
       </div>
 
-      <button
-        className="next"
-        /* ③ onClick を書く */
-        /* ⑥ 実習②で、この7行を差し替える */
-      >
+      <button className="next" onClick={handleAnswerNext}>
         次へ
       </button>
 
